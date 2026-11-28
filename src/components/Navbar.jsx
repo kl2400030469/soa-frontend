@@ -49,6 +49,7 @@ export const Navbar = ({ activePage, onAddExpenseClick, onNavigate }) => {
 
   useEffect(() => {
     reloadNotifications();
+    notificationService.fetchPreferences().then(setPreferences).catch(() => {});
 
     const handlePrefsUpdate = () => {
       setPreferences(notificationService.getPreferences());
@@ -131,10 +132,16 @@ export const Navbar = ({ activePage, onAddExpenseClick, onNavigate }) => {
     }
   };
 
-  const handlePrefChange = (key) => {
+  const handlePrefChange = async (key) => {
+    const prev = preferences;
     const next = { ...preferences, [key]: !preferences[key] };
     setPreferences(next);
-    notificationService.savePreferences(next);
+    try {
+      await notificationService.savePreferences(next);
+    } catch (err) {
+      console.error('Failed to save notification preferences:', err);
+      setPreferences(prev);
+    }
   };
 
   const handleSendTestEmail = async () => {

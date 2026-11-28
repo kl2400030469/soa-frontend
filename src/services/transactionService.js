@@ -14,6 +14,7 @@ export const transactionService = {
       const data = await apiRequest(endpoint, { method: 'GET' });
       return data || [];
     } catch (err) {
+      if (err?.status) throw err;
       return getLocalTransactions(params);
     }
   },
@@ -29,6 +30,7 @@ export const transactionService = {
         body: JSON.stringify(data)
       });
     } catch (err) {
+      if (err?.status) throw err;
       return saveLocalTransaction(data);
     }
   },
@@ -40,6 +42,7 @@ export const transactionService = {
         body: JSON.stringify(data)
       });
     } catch (err) {
+      if (err?.status) throw err;
       const list = getLocalTransactions();
       const updated = list.find(transaction => String(transaction.id) === String(id));
       if (!updated) throw err;
@@ -56,6 +59,7 @@ export const transactionService = {
       await apiRequest(`/api/transactions/${id}`, { method: 'DELETE' });
       return true;
     } catch (err) {
+      if (err?.status) throw err;
       deleteLocalTransaction(id);
       return true;
     }

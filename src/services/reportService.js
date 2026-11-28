@@ -5,7 +5,9 @@ export const reportService = {
     try {
       const data = await apiRequest('/api/reports/dashboard');
       if (data) return data;
-    } catch {}
+    } catch (err) {
+      if (err?.status) throw err;
+    }
     return {
       totalSpendAllTime: 0,
       currentMonthSpend: 0,
@@ -25,7 +27,9 @@ export const reportService = {
       const url = yearMonth ? `/api/reports/category-breakdown?yearMonth=${encodeURIComponent(yearMonth)}` : '/api/reports/category-breakdown';
       const data = await apiRequest(url);
       if (data) return data;
-    } catch {}
+    } catch (err) {
+      if (err?.status) throw err;
+    }
     return [];
   },
 
@@ -33,7 +37,9 @@ export const reportService = {
     try {
       const data = await apiRequest('/api/reports/monthly-trends');
       if (data) return data;
-    } catch {}
+    } catch (err) {
+      if (err?.status) throw err;
+    }
     return [];
   },
 
@@ -41,7 +47,9 @@ export const reportService = {
     try {
       const data = await apiRequest('/api/reports/alerts');
       if (data) return data;
-    } catch {}
+    } catch (err) {
+      if (err?.status) throw err;
+    }
     return [];
   }
 };

@@ -31,7 +31,8 @@ export const expenseService = {
 
       const queryString = query.toString() ? `?${query.toString()}` : '';
       return await apiRequest(`/api/expenses${queryString}`);
-    } catch {
+    } catch (err) {
+      if (err?.status) throw err;
       let list = getLocalExpenses();
       if (params.categoryId) {
         list = list.filter(e => e.categoryId === parseInt(params.categoryId));
@@ -55,7 +56,8 @@ export const expenseService = {
   async getExpenseById(id) {
     try {
       return await apiRequest(`/api/expenses/${id}`);
-    } catch {
+    } catch (err) {
+      if (err?.status) throw err;
       const list = getLocalExpenses();
       return list.find(e => e.id === parseInt(id)) || list[0];
     }
@@ -67,7 +69,8 @@ export const expenseService = {
         method: 'POST',
         body: JSON.stringify(expenseData)
       });
-    } catch {
+    } catch (err) {
+      if (err?.status) throw err;
       const list = getLocalExpenses();
       const newExp = {
         id: Date.now(),
@@ -88,7 +91,8 @@ export const expenseService = {
         method: 'PUT',
         body: JSON.stringify(expenseData)
       });
-    } catch {
+    } catch (err) {
+      if (err?.status) throw err;
       let list = getLocalExpenses();
       list = list.map(e => String(e.id) === String(id) ? { ...e, ...expenseData, amount: parseFloat(expenseData.amount) || e.amount } : e);
       saveLocalExpenses(list);
@@ -111,7 +115,8 @@ export const expenseService = {
       return await apiRequest(`/api/expenses/${id}`, {
         method: 'DELETE'
       });
-    } catch {
+    } catch (err) {
+      if (err?.status) throw err;
       let list = getLocalExpenses();
       list = list.filter(e => String(e.id) !== String(id));
       saveLocalExpenses(list);
@@ -132,7 +137,8 @@ export const expenseService = {
   async getSummary() {
     try {
       return await apiRequest('/api/expenses/summary');
-    } catch {
+    } catch (err) {
+      if (err?.status) throw err;
       const list = getLocalExpenses();
       const totalAmount = list.reduce((acc, curr) => acc + (parseFloat(curr.amount) || 0), 0);
       return {
